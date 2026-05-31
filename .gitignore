@@ -1,0 +1,8 @@
+# Güvenlik: Gizli API Anahtarları ve Kimlik Bilgileri
+backend/google-credentials.json
+backend/.env
+.env
+
+# Gereksiz Klasörler: Kütüphaneler ve Cache
+node_modules/
+.DS_Store

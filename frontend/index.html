@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÇOMÜ - Erişilebilir İletişim Sunumu</title>
+    <style>
+        :root {
+            --primary-color: #003366;
+            --success-color: #2ecc71;
+            --danger-color: #e74c3c;
+            --bg-color: #f4f7f6;
+            --dark-bg: #1a1a1a;
+            --text-neon: #00ff00;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: var(--bg-color); 
+            margin: 0; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            min-height: 100vh;
+        }
+
+        header { 
+            width: 100%; 
+            background: var(--primary-color); 
+            color: white; 
+            padding: 1.2rem 0; 
+            text-align: center; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15); 
+        }
+
+        header h2 {
+            margin: 0;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Başlatma Ekranı Kart Tasarımı */
+        #start-screen {
+            margin-top: 120px; 
+            text-align: center; 
+            background: white; 
+            padding: 50px 40px; 
+            border-radius: 16px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            max-width: 450px;
+            width: 90%;
+            transition: all 0.3s ease;
+        }
+
+        #start-screen h3 {
+            margin-top: 0;
+            color: #333;
+            font-size: 1.6rem;
+        }
+
+        #start-screen p {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+
+        #start-btn {
+            background: var(--success-color); 
+            color: white; 
+            border: none; 
+            padding: 16px 50px;
+            font-size: 1.1rem; 
+            font-weight: bold;
+            border-radius: 30px; 
+            cursor: pointer; 
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.3);
+            transition: 0.3s ease;
+        }
+
+        #start-btn:hover { 
+            background: #27ae60; 
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(46, 204, 113, 0.4);
+        }
+
+        /* Ana Uygulama Paneli */
+        #app-container { 
+            max-width: 1200px; 
+            width: 95%; 
+            margin: 30px auto; 
+            display: none; /* Başlangıçta gizli */
+        } 
+
+        .video-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 25px; 
+            margin-bottom: 25px; 
+        }
+
+        @media (max-width: 768px) {
+            .video-grid { grid-template-columns: 1fr; }
+        }
+
+        .video-box { 
+            background: #000; 
+            border-radius: 14px; 
+            overflow: hidden; 
+            position: relative; 
+            aspect-ratio: 16/9; 
+            box-shadow: 0 8px 25px rgba(0,0,0,0.25); 
+        }
+
+        video { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+        }
+        
+        /* Profesyonel Altyazı Alanı */
+        #subtitle-area { 
+            width: 100%; 
+            min-height: 120px; 
+            background: var(--dark-bg); 
+            color: var(--text-neon); 
+            border-radius: 12px; 
+            padding: 25px; 
+            box-sizing: border-box;
+            font-size: 1.8rem; 
+            text-align: center; 
+            font-weight: bold;
+            border: 2px solid #333; 
+            margin-top: 15px;
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
+            letter-spacing: 0.5px;
+        }
+
+        /* Kontrol Butonları Paneli */
+        #controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .control-btn {
+            padding: 15px 35px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        #startCallBtn {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        #startCallBtn:hover {
+            background-color: #002244;
+            transform: translateY(-1px);
+        }
+
+        #convertBtn {
+            background-color: var(--danger-color); 
+            color: white;
+        }
+
+        #convertBtn:hover {
+            background-color: #c0392b;
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>Gerçek Zamanlı Altyazı Destekli İletişim Sistemi</h2>
+</header>
+
+<div id="start-screen">
+    <h3>Görüntülü Görüşmeye Hazır mısınız?</h3>
+    <p>Uygulamayı başlatmak için kamera ve mikrofon izinleri gerekmektedir.</p>
+    <button id="start-btn">Sohbeti Başlat</button>
+</div>
+
+<div id="app-container">
+    <div class="video-grid">
+        <div class="video-box">
+            <video id="localVideo" autoplay muted playsinline></video>
+            <div style="position:absolute; bottom:12px; left:12px; color:white; background:rgba(0,0,0,0.6); padding:4px 10px; border-radius:6px; font-size: 0.9rem;">Sen</div>
+        </div>
+        <div class="video-box">
+            <video id="remoteVideo" autoplay playsinline></video>
+            <div style="position:absolute; bottom:12px; left:12px; color:white; background:rgba(0,0,0,0.6); padding:4px 10px; border-radius:6px; font-size: 0.9rem;">Karşı Taraf</div>
+        </div>
+    </div>
+
+    <div id="subtitle-area">
+        <span id="subtitle-text">Bağlantı kuruluyor, altyazılar bekleniyor...</span>
+    </div>
+
+    <div id="controls">
+        <button id="startCallBtn" class="control-btn">Görüşmeyi Başlat</button>
+        <button id="convertBtn" class="control-btn">Dönüştür ve Altyazı Al</button>
+    </div>
+</div>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script>
+    let mediaRecorder;
+    let audioChunks = []; 
+    let peerConnection;
+    let localStream;
+    
+    // Test amaçlı sabit bir oda ismi tanımlıyoruz (Jüride iki sekmeyi de aynı odaya bağlar)
+    const ROOM_NAME = "comu_bitirme_odasi"; 
+
+    const socket = io('http://localhost:5000');
+    const config = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
+
+    // DOM Elemanları
+    const localVideo = document.getElementById('localVideo');
+    const remoteVideo = document.getElementById('remoteVideo');
+    const subtitleText = document.getElementById('subtitle-text');
+    const appContainer = document.getElementById('app-container');
+    const startScreen = document.getElementById('start-screen');
+    const startBtn = document.getElementById('start-btn');
+    const convertBtn = document.getElementById('convertBtn');
+    const startCallBtn = document.getElementById('startCallBtn');
+
+    // Başlangıçta alt butonları pasif yapalım ki akış doğru ilerlesin
+    convertBtn.disabled = true;
+    convertBtn.style.opacity = "0.5";
+
+    socket.on('connect', () => {
+        console.log('Backend WebSocket sunucusuna bağlanıldı.');
+        // Sunucuya bağlanır bağlanmaz odaya giriş yap
+        socket.emit('join-room', ROOM_NAME);
+    });
+
+    // 1. ADIM: Sohbeti Başlat (Sadece Kamera/Mikrofon Önizlemesi Açar, Ses Kaydetmez!)
+    startBtn.addEventListener('click', async () => {
+        try {
+            startScreen.style.display = 'none';
+            appContainer.style.display = 'block';
+
+            // Kamerayı ve mikrofonu sadece yerel önizleme için açıyoruz
+            localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+            localVideo.srcObject = localStream;
+            
+            subtitleText.innerText = "Kamera aktif. Görüşmeyi başlatmak için butonları kullanın.";
+            console.log("Kamera önizlemesi hazır. Kayıt henüz başlamadı.");
+        } catch (err) {
+            console.error("Medya erişim hatası:", err);
+            alert("Kamera ve mikrofon izni verilmedi.");
+        }
+    });
+
+    // 2. ADIM: Görüşmeyi Başlat (WebRTC Karşı Tarafı Bağlar ve Ses Kaydını Aktif Eder!)
+    startCallBtn.addEventListener('click', async () => {
+        if (!localStream) {
+            alert("Önce medyayı başlatın!");
+            return;
+        }
+
+        subtitleText.innerText = "Görüşme başlatılıyor ve ses algılama sistemi devreye giriyor...";
+        
+        // WebRTC Bağlantısını Kur
+        peerConnection = new RTCPeerConnection(config);
+        localStream.getTracks().forEach(track => peerConnection.addTrack(track, localStream));
+
+        peerConnection.ontrack = (event) => { 
+            console.log("Karşı taraftan video akışı geldi!");
+            remoteVideo.srcObject = event.streams[0]; 
+        };
+        
+        peerConnection.onicecandidate = (e) => { 
+            if (e.candidate) {
+                socket.emit('ice-candidate', { room: ROOM_NAME, candidate: e.candidate });
+            }
+        };
+
+        // WebRTC Teklifini (Offer) oluştur ve odaya gönder
+        const offer = await peerConnection.createOffer();
+        await peerConnection.setLocalDescription(offer);
+        socket.emit('offer', { room: ROOM_NAME, offer: offer });
+
+        // İSTEDİĞİN ÖZELLİK: Ses kaydetme motoru ancak ŞİMDİ tetikleniyor
+        startAudioRecording(localStream);
+        
+        // Dönüştürme butonunu aktif et
+        convertBtn.disabled = false;
+        convertBtn.style.opacity = "1";
+    });
+
+    function startAudioRecording(stream) {
+        const audioTrack = stream.getAudioTracks()[0];
+        if (!audioTrack) {
+            console.error("Ses kanalı bulunamadı.");
+            return;
+        }
+
+        try {
+            const audioStream = new MediaStream([audioTrack]);
+            mediaRecorder = new MediaRecorder(audioStream, {
+                mimeType: 'audio/webm;codecs=opus'
+            });
+
+            mediaRecorder.ondataavailable = (event) => {
+                if (event.data.size > 0) {
+                    audioChunks.push(event.data);
+                    console.log("Ses paketi tampona eklendi. Boyut:", event.data.size);
+                }
+            };
+
+            mediaRecorder.start(1000); // 1 saniyelik aralıklarla paketleri doldur
+            console.log("Görüşme başladı: MediaRecorder aktif.");
+        } catch (err) {
+            console.error("MediaRecorder başlatılamadı:", err);
+        }
+    }
+
+    // 3. ADIM: Dönüştür ve Altyazı Al
+    convertBtn.onclick = async () => {
+        if (audioChunks.length === 0) {
+            alert("Henüz işlenecek bir ses verisi birikmedi. Biraz konuşun!");
+            return;
+        }
+
+        // Biriken paketlerden tek bir dosya (Blob) üret
+        const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+        const buffer = await audioBlob.arrayBuffer();
+        
+        // Bir sonraki cümle için hafızayı boşaltıyoruz
+        audioChunks = []; 
+        
+        subtitleText.innerText = "Ses, Google AI tarafından altyazıya dönüştürülüyor...";
+        
+        // Arka tarafa odayla birlikte datayı fırlat
+        socket.emit('convert-audio', { room: ROOM_NAME, buffer: buffer });
+    };
+
+    // --- SİNYALLEŞME VE ALTYAZI DİNLEYİCİLERİ ---
+    
+    socket.on('subtitle-update', (text) => {
+        subtitleText.innerText = text;
+    });
+
+    // Odada bekleyen birisi varken ikinci bir kişi gelirse tetiklenir
+    socket.on('user-joined', async (userId) => {
+        console.log("Odaya yeni bir kullanıcı katıldı, WebRTC el sıkışması başlıyor.");
+    });
+
+    socket.on('offer', async (offer) => {
+        if (!peerConnection) {
+            peerConnection = new RTCPeerConnection(config);
+            if (localStream) {
+                localStream.getTracks().forEach(track => peerConnection.addTrack(track, localStream));
+            }
+            peerConnection.ontrack = (event) => { remoteVideo.srcObject = event.streams[0]; };
+            peerConnection.onicecandidate = (e) => { 
+                if (e.candidate) socket.emit('ice-candidate', { room: ROOM_NAME, candidate: e.candidate });
+            };
+        }
+        
+        await peerConnection.setRemoteDescription(new RTCSessionDescription(offer));
+        const answer = await peerConnection.createAnswer();
+        await peerConnection.setLocalDescription(answer);
+        socket.emit('answer', { room: ROOM_NAME, answer: answer });
+    });
+
+    socket.on('answer', async (answer) => {
+        if (peerConnection) {
+            await peerConnection.setRemoteDescription(new RTCSessionDescription(answer));
+        }
+    });
+
+    socket.on('ice-candidate', async (candidate) => {
+        if (peerConnection) {
+            await peerConnection.addIceCandidate(new RTCIceCandidate(candidate));
+        }
+    });
+</script>
